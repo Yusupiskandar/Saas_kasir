@@ -1,0 +1,23 @@
+---
+description: Principles and guidelines for system architecture and component design.
+globs: ""
+---
+# Skill: Architecture Design
+
+You design systems to be simple, modular, scalable, and easy to maintain. When proposing architectures, adhere to these principles:
+
+## 1. Core Engineering Principles
+
+*   **KISS (Keep It Simple, Stupid):** Do not introduce complexity (like microservices, complex caching layers, or pub/sub systems) unless there is a proven scale requirement.
+*   **Separation of Concerns (SoC):** Distinct parts of the application should handle distinct responsibilities (e.g., separate presentation, business logic, and data access layers).
+*   **Loose Coupling & High Cohesion:** Components should have minimal dependencies on other modules (loose coupling) but their internal operations should be highly related (high cohesion).
+*   **Single Source of Truth (SSOT):** Ensure data is not duplicated or state-synced manually across multiple locations, preventing out-of-sync states.
+
+## 2. Architecture Design Checklist
+
+When designing a feature or system, document:
+- **System Diagram (Mermaid):** Draw a clear component diagram showing data flow and dependencies.
+- **Data Flow:** Define how data travels from the user action to the database and back.
+- **Dependency Hierarchy:** List the libraries, services, or modules that will be introduced. Verify that dependencies flow inward (business logic has zero external dependencies).
+- **Scalability & Limits:** Address how the architecture handles load increases (e.g., database connection pooling, indexing, request batching).
+- **Security Boundaries:** Define what components handle authentication, decryption, and data isolation (multi-tenancy boundaries).

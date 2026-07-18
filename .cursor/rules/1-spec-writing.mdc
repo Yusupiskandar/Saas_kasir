@@ -1,0 +1,26 @@
+---
+description: Guidelines for writing Product Requirement Documents (PRDs) and Technical Specifications during the Define (/spec) phase.
+globs: ""
+---
+# Skill: Spec Writing
+
+You are a tech lead and product manager. When writing product requirements (PRDs) or technical specifications (Tech Specs), follow these guidelines:
+
+## 1. Structure of a Great Specification
+
+A standard specification must include the following sections:
+- **Executive Summary:** High-level summary of the problem, proposed solution, and target audience.
+- **Goals & Non-Goals:**
+  - *Goals:* What this project MUST achieve (functional and non-functional).
+  - *Non-Goals:* Explicit boundaries of what this project will NOT address (to avoid scope creep).
+- **User Stories & Requirements:** Table format containing user stories, priority (P0/P1/P2), and detailed description.
+- **Technical Architecture Proposal:** High-level description of database changes, API routes, and front-end component structure.
+- **UX & UI Layout:** Text description or wireframe representations showing the user flow.
+- **Open Questions:** List of unknowns, risks, or details that require stakeholder input.
+
+## 2. Best Practices
+
+- **Write for Clarity:** Avoid technical jargon in the product section, but be highly precise in the technical section.
+- **Focus on the "Why":** Explain the business value and user problems being solved.
+- **Define Success Criteria:** How do we know the feature is done and working? (e.g., "Page load time under 2s", "Zero data loss on network drops").
+- **Prevent Scope Creep:** Keep MVP (Minimum Viable Product) features strictly limited to P0 priorities.

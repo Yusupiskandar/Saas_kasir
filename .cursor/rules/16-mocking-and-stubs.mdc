@@ -1,0 +1,25 @@
+---
+description: Mocking, stubbing, test doubles, and when to use real objects vs mocks in tests.
+globs: "**/*.{test,spec}.{js,ts,jsx,tsx,py,go}"
+---
+# Skill: Mocking & Stubs
+
+Use test doubles (mocks, stubs, spies, fakes) to isolate the code under test from external components or slow operations.
+
+## 1. Test Double Definitions
+
+*   **Stub:** Provides pre-programmed responses to calls made during the test. Used to supply input data to the system under test.
+*   **Mock:** Programmed with expectations (e.g. verifying that a specific method was called with specific arguments). Used to verify outbound communication.
+*   **Spy:** A wrapper around a real function/object that records details of how it was called (arguments, times called) without changing its behavior.
+*   **Fake:** A working implementation (e.g., an in-memory database or a file system emulator) that is not suitable for production but behaves like the real thing.
+
+## 2. When to Mock vs. Real
+
+*   **Mock External Networks:** Always mock calls to third-party APIs (Stripe, Twilio, SendGrid) to keep tests fast, free, and network-independent.
+*   **Do Not Over-Mock:** Do not mock simple internal helpers, utilities, or database schemas in integration tests if using a local sqlite instance is fast and reliable. Over-mocking leads to tests that pass but production systems that crash due to out-of-sync mocks.
+
+## 3. Mocking Best Practices
+
+*   **Type-Safe Mocks:** Use type definitions to ensure mock objects automatically match the interface of the real class. If the interface changes, the mock should throw compilation errors.
+*   **Verify Only Key Interactions:** Check that crucial methods were called (e.g., `emailService.sendWelcomeEmail(...)` is triggered once upon user creation), but avoid over-asserting every minor internal function call.
+*   **Reset Mocks:** Clear and reset mock counts and implementation states before or after every test run (`jest.clearAllMocks()`) to prevent leakages across tests.

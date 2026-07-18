@@ -1,0 +1,27 @@
+---
+description: Structured error handling, logging protocols, custom exceptions, and frontend error boundaries.
+globs: "**/*.{js,ts,py,go,rs,cs,java,php}"
+---
+# Skill: Error Handling & Logging
+
+Design applications to fail gracefully. Anticipate errors, log them with rich context, and inform users politely without exposing internal details.
+
+## 1. Exception Handling & Safety
+
+*   **Catch Specific Errors:** Do not use generic try-catch blocks that hide unexpected programming bugs (like `NullPointer` or `ReferenceError`). Handle expected failures explicitly.
+*   **Throw Meaningful Exceptions:** Create custom application-specific exceptions (e.g., `PaymentGatewayException`, `ProductOutOfStockException`) to make debugging and error categorization easier.
+*   **Clean Up Resources:** Ensure database connections, file handles, and stream connections are closed inside `finally` blocks, or use self-closing blocks (e.g., `using` in C# or Python `with`).
+
+## 2. Structured Logging
+
+*   **Log Levels:**
+    *   `DEBUG`: Low-level diagnostic information for local debugging.
+    *   `INFO`: Important milestones (e.g., "Web server started", "Payment processed for Order #123").
+    *   `WARN`: Non-fatal issues that need attention (e.g., "Payment retry successful", "Deprecated API called").
+    *   `ERROR`: Fatal issues affecting operations (e.g., "Database connection failed", "Payment gateway down").
+*   **Rich Contextual Metadata:** Always log error events with structured payloads. Include `user_id`, `tenant_id`, `request_id`, and exact timestamps. Never log sensitive details like raw passwords, CVVs, or full credit card numbers.
+
+## 3. UI Graceful Degradation
+
+*   **Error Boundaries:** Wrap frontend modules, dashboards, and complex widgets in error boundary components. If one widget crashes, prevent the entire page from going blank.
+*   **Clear Call to Action (CTA):** Provide the user with a friendly explanation and recovery steps (e.g. "Try again" or "Contact support") instead of exposing raw stack traces.

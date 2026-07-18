@@ -1,0 +1,22 @@
+---
+description: Code documentation, inline comments, JSDoc/docstrings, OpenAPI specs, and README guidelines.
+globs: "**/*"
+---
+# Skill: Documentation
+
+Keep documentation inline and project-level up-to-date with code changes. Good documentation reduces onboarding times and improves maintainability.
+
+## 1. Inline Comments & Docstrings
+
+*   **Explain the "Why", Not the "What":** Code should be self-documenting. Comments that repeat what the code does are redundant. Write comments to explain non-obvious design decisions, business rules, or complex workarounds.
+    *   *Bad:* `count++; // Increment count by one`
+    *   *Good:* `// Increment counter to trigger rate limiter warning threshold. See ticket #402.`
+*   **Use Standard Docstrings:** Document all public interfaces, classes, and complex helper functions using language-appropriate standards (JSDoc, Python docstrings, Go comments).
+    *   Include descriptions of parameters, return types, and exceptions thrown.
+*   **Keep Comments in Sync:** When modifying logic, always update the surrounding comments and docstrings. Outdated comments are worse than no comments.
+
+## 2. Project-Level Documentation
+
+*   **README Maintenance:** Ensure the main project README is kept up-to-date with installation changes, new env variables, and structural modifications.
+*   **API Specifications:** If endpoints are added or modified, update the OpenAPI (Swagger) specs, postman collections, or API markdown files.
+*   **Changelogs:** Update the project changelog (`CHANGELOG.md`) for major releases, following SemVer (Semantic Versioning) guidelines (Added, Changed, Deprecated, Removed, Fixed, Security).

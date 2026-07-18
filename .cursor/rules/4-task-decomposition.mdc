@@ -1,0 +1,20 @@
+---
+description: Decomposing high-level features into atomic, independent, and vertically sliced tasks.
+globs: ""
+---
+# Skill: Task Decomposition
+
+Break down complex technical requirements into small, independent, and manageable tasks.
+
+## 1. Vertical Slicing
+
+Always decompose features into **vertical slices** rather than horizontal layers:
+*   *Incorrect (Horizontal):* Task 1: Create DB tables $\rightarrow$ Task 2: Build API routes $\rightarrow$ Task 3: Build frontend page. (No single task is testable or deployable on its own).
+*   *Correct (Vertical):* Task 1: Implement user listing page (DB + API + FE interface) $\rightarrow$ Task 2: Implement user creation flow (DB + API + FE form). (Each task is a functional, testable unit of work).
+
+## 2. Rules for Creating Tasks
+
+*   **Atomic:** Each task should represent a single conceptual change. If a task takes more than 1-2 days to execute, decompose it further.
+*   **Independent:** Tasks should be executable in parallel where possible, minimizing dependencies on other uncompleted tasks.
+*   **Testable:** Every task must have a clear testing and verification step.
+*   **Definition of Done (DoD):** Define a clear checklist for when the task is considered finished, including code implementation, unit tests, styling, and documentation.

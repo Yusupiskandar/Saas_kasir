@@ -1,0 +1,28 @@
+---
+description: Frontend UI/UX standards, responsive design, and WCAG 2.1 AA accessibility guidelines.
+globs: "**/*.{html,css,scss,jsx,tsx,vue,svelte}"
+---
+# Skill: UI/UX & Accessibility
+
+Build user interfaces that are clean, responsive, intuitive, and accessible to everyone (conforming to WCAG 2.1 AA standards).
+
+## 1. Semantic HTML & ARIA
+
+*   **Use Native Elements:** Always prefer native HTML elements over styled generic divs. Use `<button>` for actions, `<a>` for navigation, `<header>`, `<nav>`, `<main>`, `<footer>`, and `<section>`.
+*   **Forms & Labels:** Always associate input fields with `<label>` tags (using `htmlFor` or `for`). Use correct `type` and `autocomplete` attributes.
+*   **ARIA Attributes:** Use `aria-*` attributes only when semantic HTML cannot convey the state (e.g., `aria-expanded` on accordion buttons). Always provide `aria-label` for icon-only buttons.
+
+## 2. Keyboard Navigation & Focus
+
+*   **Tabbing Order:** Ensure all interactive elements are reachable via keyboard `Tab` in a logical order.
+*   **Visible Focus States:** Never hide the default focus outline (`outline: none`) without replacing it with a custom, high-contrast focus indicator.
+*   **Modal Focus Trapping:** When a modal is open, focus must be trapped within it and closed on pressing `Escape`.
+
+## 3. Responsive & Premium Design
+
+*   **Mobile-First:** Start styling for mobile screen sizes first and scale up using CSS media queries.
+*   **Visual Feedback & Micro-animations:**
+    *   Show loading indicators (skeleton screens, spinners) for async actions.
+    *   Disable submit buttons during active network requests to prevent double submissions.
+    *   Use smooth, hardware-accelerated transitions (`transform`, `opacity`) for hover states.
+*   **Consistent Spacing & Colors:** Adhere to a central design system. Avoid ad-hoc values; use CSS variables for spacing, color tokens, and border radii.

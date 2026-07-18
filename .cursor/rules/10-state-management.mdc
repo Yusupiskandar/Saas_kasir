@@ -1,0 +1,26 @@
+---
+description: Application state management, local vs global state, unidirectional data flow, and server caching.
+globs: "**/*.{js,ts,jsx,tsx,vue,svelte}"
+---
+# Skill: State Management
+
+Implement predictable, easy-to-debug state management. Organize state logically based on scope and longevity.
+
+## 1. State Placement Strategy
+
+*   **Local State First:** Keep state as close to where it is used as possible. Use local component state (e.g. `useState`) by default.
+*   **Lift State Up:** Lift state to the nearest common ancestor only if multiple sibling components need access to the same state.
+*   **Global State (Zustand, Redux, Context):** Use global state store only for truly global concern (e.g., authentication status, active theme, user profile, global notification alerts).
+
+## 2. Server State vs. UI State
+
+*   **Do Not Sync Server State Manually:** Avoid copying API response data into local UI state. This leads to synchronization bugs.
+*   **Use Server State Libraries:** Use tools like React Query, SWR, or RTK Query to manage API cache, caching durations, loading, error, and stale validation states.
+*   **Derive State:** Do not store values that can be computed from existing state.
+    *   *Bad:* Storing both `items` list and `itemCount` in state.
+    *   *Good:* Storing `items` and computing `const itemCount = items.length` dynamically.
+
+## 3. Predictability & Mutability
+
+*   **Immutable Updates:** Never mutate state directly. Always treat state as read-only and dispatch updates through set methods or reducers.
+*   **Unidirectional Data Flow:** Data flows down (via props), actions/events flow up. Avoid bidirectional bindings unless using framework-native inputs (e.g., Svelte/Vue v-model).

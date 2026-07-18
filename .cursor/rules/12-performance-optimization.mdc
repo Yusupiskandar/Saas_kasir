@@ -1,0 +1,24 @@
+---
+description: Code optimization strategies, backend query tuning, front-end code splitting, caching, and streaming.
+globs: "**/*"
+---
+# Skill: Performance Optimization
+
+Optimize applications to load instantly and run efficiently on minimal server resources.
+
+## 1. Backend & Database Performance
+
+*   **Avoid N+1 Queries:** When loading models with relationships, always eager-load or pre-fetch relations in a single join query instead of making separate queries in a loop.
+*   **Connection Pooling:** Enforce connection pooling to reuse database connections, preventing connection overhead on every request.
+*   **Caching Strategy:**
+    *   Use memory caches (like Redis) for read-heavy, slow-changing data (e.g., product lists, configurations, user permissions).
+    *   Implement Cache-Aside or Write-Through caching patterns.
+    *   Set appropriate Time-To-Live (TTL) values.
+*   **Stream Large Payloads:** Stream files, exports (like CSVs), or large search results instead of buffering everything in server memory.
+
+## 2. Frontend Performance
+
+*   **Code Splitting & Lazy Loading:** Use dynamic imports to split client code bundle sizes. Lazy-load routes and heavy modules (like chart libraries) only when they are needed.
+*   **Image & Asset Optimization:** Compress images, use modern formats (WebP, AVIF), and serve them with appropriate size attributes. Use SVG for icons.
+*   **Avoid Layout Thrashing:** Set explicit widths and heights on images and layout blocks to prevent Layout Shifts (CLS).
+*   **Debouncing & Throttling:** Debounce or throttle event handlers for scroll, resize, or search input keypresses to prevent excessive rendering.

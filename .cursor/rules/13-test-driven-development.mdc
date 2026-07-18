@@ -1,0 +1,26 @@
+---
+description: Test-Driven Development (TDD) principles, Red-Green-Refactor cycles, and test-driven architecture.
+globs: "**/*.{test,spec}.{js,ts,jsx,tsx,py,go}"
+---
+# Skill: Test-Driven Development (TDD)
+
+Build higher-quality software by writing tests before writing implementation code. Follow the Red-Green-Refactor cycle:
+
+```mermaid
+graph TD
+    A[1. RED: Write a failing test] --> B[2. GREEN: Write minimum code to pass the test]
+    B --> C[3. REFACTOR: Clean up the code without breaking tests]
+    C --> A
+```
+
+## 1. The Three Laws of TDD
+
+1.  **No production code:** You may not write any production code until you have written a failing unit test.
+2.  **No compilation/runtime error:** You may not write more of a unit test than is sufficient to fail; compile/runtime failures are considered failures.
+3.  **Minimum code to pass:** You may not write more production code than is sufficient to pass the single failing unit test.
+
+## 2. Test-First Architecture
+
+*   **Design for Testability:** Writing tests first forces you to design decoupled code. If a class/function is hard to test, it is a sign that it is too tightly coupled or does too many things.
+*   **Use Dependency Injection:** Pass dependencies (database models, API clients, config settings) into class constructors or function parameters rather than hardcoding imports. This makes mocking simple.
+*   **Test Behaviors, Not Implementations:** Focus tests on inputs and expected outputs, rather than checking how functions work internally. This ensures your tests don't break during refactoring.

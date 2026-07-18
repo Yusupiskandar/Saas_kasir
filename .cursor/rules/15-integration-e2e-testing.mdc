@@ -1,0 +1,25 @@
+---
+description: Integration testing, E2E browser testing, database setup, and mitigating flakiness.
+globs: "**/tests/{integration,e2e}/**"
+---
+# Skill: Integration & E2E Testing
+
+Verify the collaboration between multiple components, databases, network services, and complete user browser workflows.
+
+## 1. Integration Testing (API & Database)
+
+*   **Database Sandboxing:** Use a dedicated test database (e.g. SQLite in-memory or a Dockerized PostgreSQL test instance). **Never** run integration tests against staging or production databases.
+*   **Database State Management:**
+    *   Truncate or reset all tables before or after each test.
+    *   Alternatively, wrap tests in database transactions and roll them back at the end of each test to keep tests fast and isolated.
+*   **Verify API Contracts:** Test entire HTTP request-response cycles. Assert response headers, status codes, and JSON schemas.
+
+## 2. End-to-End (E2E) Testing (Playwright / Cypress)
+
+*   **Test Critical Paths (Happy Path):** Focus E2E tests on core user flows (e.g., user signup, checkout, product creation). Do not test minor UI styling states in E2E.
+*   **Selector Best Practices:** Prefer user-facing attributes over CSS selectors or XPath.
+    *   *Bad:* `page.click('.btn-primary')` or `page.click('div > p > button')`
+    *   *Good:* `page.getByRole('button', { name: 'Checkout' })` or `page.getByTestId('checkout-button')`
+*   **Prevent Flakiness:**
+    *   Never use hard timeouts (`page.waitForTimeout(3000)`).
+    *   Wait for network requests to complete, elements to become visible, or API responses to resolve using built-in assertions (`expect(element).toBeVisible()`).

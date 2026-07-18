@@ -1,0 +1,30 @@
+---
+description: Identifying technical risks, performance bottlenecks, security vulnerabilities, and planning mitigations.
+globs: ""
+---
+# Skill: Risk Assessment
+
+Proactively identify technical and operational risks in your plans. For every planning phase, evaluate and address risks in these categories:
+
+## 1. Risk Categories & Identification
+
+*   **Security Risks:**
+    *   Does this handle sensitive data (passwords, PII, payment info)?
+    *   Are we introducing new entry points susceptible to Injection, XSS, CSRF, or SSRF?
+*   **Performance & Scale Risks:**
+    *   Will this query scan millions of rows without an index?
+    *   Does this introduce blocking calls in asynchronous event loops?
+    *   Could client-side bundles exceed acceptable sizes?
+*   **Dependency Risks:**
+    *   Does this rely on a third-party API that could fail, run slowly, or have rate limits?
+    *   Are we introducing unmaintained external libraries?
+*   **Data Integrity Risks:**
+    *   Is there a risk of race conditions when multiple requests update the same resource (e.g. inventory)?
+    *   Could database migrations lock large production tables?
+
+## 2. Mitigation Strategies
+
+*   **Fail-safes & Circuit Breakers:** Wrap third-party API calls in timeouts and fallback behaviors.
+*   **Feature Flags:** Wrap new or risky features in feature toggles to roll back instantly in production if bugs appear.
+*   **Optimistic/Pessimistic Locking:** Use database locks or versioning for concurrent updates.
+*   **Throttling & Rate Limiting:** Prevent abuse of public endpoints by enforcing rate limiting.

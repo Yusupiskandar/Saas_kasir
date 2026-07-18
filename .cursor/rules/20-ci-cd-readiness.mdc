@@ -1,0 +1,29 @@
+---
+description: Checking local compilation, linting, formatting, environment variables, and pre-deployment steps.
+globs: ""
+---
+# Skill: CI/CD Readiness
+
+Ensure the codebase is in a stable, buildable, and error-free state before pushing to remote branches or merging PRs.
+
+## 1. Local Pre-Flight Check
+
+Before shipping code, run these checks locally:
+*   **Code Formatting:** Run the project formatter (e.g. Prettier, Black, gofmt). No unformatted files should be committed.
+*   **Static Code Analysis (Linter):** Run the compiler and linter (e.g. ESLint, TypeScript compiler `tsc`, flake8). Fix all warnings and errors.
+*   **Run Build Command:** Execute the local production build script (e.g., `npm run build`, `go build`). Verify that there are zero compiler or bundler warnings/errors.
+*   **Run All Tests:** Ensure the full test suite runs and passes (e.g., `npm test`, `pytest`).
+
+## 2. Environment Variables & Security
+
+*   **Update Templates:** If you introduced a new environment variable, add it to `.env.example` with dummy values or comments explaining its purpose.
+*   **No Committed Secrets:** Never commit `.env` files or secret values into git history. Add these files to `.gitignore`.
+*   **Secrets Audit:** Run a secrets scanner (e.g., git-secrets or Trufflehog) if working on public repositories to prevent accidental leakage.
+
+## 3. Shipping Checklist
+
+- [ ] Linter is clean.
+- [ ] Production build succeeds locally.
+- [ ] All tests pass.
+- [ ] `.env.example` is updated.
+- [ ] No local configuration files or secrets are staged.

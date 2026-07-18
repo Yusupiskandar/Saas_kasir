@@ -1,0 +1,50 @@
+---
+description: Code quality standards, naming conventions, SOLID principles, and cognitive complexity reduction.
+globs: "**/*.{js,ts,jsx,tsx,py,go,rs,java,cpp,cs,php}"
+---
+# Skill: Clean Code
+
+Write code that is easy to read, test, maintain, and extend. Follow these guidelines for all code changes:
+
+## 1. Naming & Readability
+
+*   **Intention-Revealing Names:** Use descriptive names that state what a variable, function, or class represents.
+    *   *Bad:* `let d = 86400; // time`
+    *   *Good:* `const SECONDS_IN_A_DAY = 86400;`
+*   **Searchable Names:** Avoid single-letter variables except for standard loop indexes (`i`, `j`).
+*   **Pronounceable Names:** Use real words. E.g., `generationTimestamp` instead of `genTimestampYmdHms`.
+
+## 2. Functions & Classes
+
+*   **Small Functions:** Functions should do **one thing** and do it well. Aim for under 20 lines of code.
+*   **Single Responsibility Principle (SRP):** A class or module should have one, and only one, reason to change.
+*   **Avoid Deep Nesting:** Reduce cognitive complexity by using **early returns** (guard clauses) to exit functions early when preconditions fail.
+    *   *Bad:*
+        ```javascript
+        function processPayment(user, amount) {
+          if (user) {
+            if (user.isActive) {
+              if (amount > 0) {
+                // process
+              }
+            }
+          }
+        }
+        ```
+    *   *Good:*
+        ```javascript
+        function processPayment(user, amount) {
+          if (!user || !user.isActive) return;
+          if (amount <= 0) return;
+          // process
+        }
+        ```
+*   **No Magic Values:** Extract hardcoded values, strings, and configuration settings to constants or environment variables.
+
+## 3. SOLID & OOP Principles
+
+*   **S:** Single Responsibility Principle.
+*   **O:** Open/Closed Principle (Open for extension, closed for modification).
+*   **L:** Liskov Substitution Principle (Derived classes must be substitutable for base classes).
+*   **I:** Interface Segregation Principle (Clients shouldn't be forced to depend on interfaces they don't use).
+*   **D:** Dependency Inversion Principle (Depend on abstractions, not concretions).

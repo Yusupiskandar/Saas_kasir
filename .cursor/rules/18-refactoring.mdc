@@ -1,0 +1,29 @@
+---
+description: Code refactoring practices, safety workflows, deprecation policies, and incremental edits.
+globs: "**/*.{js,ts,jsx,tsx,py,go,rs,cs,java,php}"
+---
+# Skill: Refactoring
+
+Restructure existing code without changing its external behavior. Follow these principles to refactor code safely:
+
+## 1. The Safe Refactoring Workflow
+
+```mermaid
+graph TD
+    A[1. Check Tests: Verify all tests pass] --> B[2. Small Changes: Make one small modification]
+    B --> C[3. Verify: Run tests to ensure nothing broke]
+    C --> D[4. Commit: Commit the small change]
+    D --> B
+```
+
+*   **Step 1:** Ensure you have passing test coverage before refactoring. If tests do not exist, write them first.
+*   **Step 2:** Make small, incremental changes instead of a massive rewrite.
+*   **Step 3:** Run tests after every change. If a test fails, undo the change immediately and find the issue.
+*   **Step 4:** Commit your changes in small, logical chunks (e.g. `refactor: extract cart calculation logic`).
+
+## 2. Refactoring Best Practices
+
+*   **Separate Refactoring from Feature Work:** Never mix refactoring with adding new features or fixing bugs. Do them in separate commits/branches.
+*   **Eliminate Duplication:** Apply DRY, but be careful not to introduce premature abstractions. If two segments look similar but serve different domains, keep them separate.
+*   **Extract Method/Function:** If a function does more than one thing or is difficult to understand, extract cohesive chunks into smaller, well-named helper functions.
+*   **Deprecation Policy:** When changing public APIs, keep the old method signature active. Mark it as `@deprecated` and log warnings, allowing consumers to transition before deleting it in the next major version.

@@ -1,0 +1,36 @@
+---
+description: Zero-downtime database migrations, column additions/deletions, backfills, and rollback design.
+globs: "**/migrations/**"
+---
+# Skill: Migration Execution
+
+Design and execute database migrations that do not cause service downtime or data corruption.
+
+## 1. Zero-Downtime Migration Pattern: Expand-Contract
+
+When modifying database schemas, you must decouple the database deployment from the application code deployment using the **Expand-Contract (Parallel Changes)** pattern:
+
+```mermaid
+sequenceDiagram
+    participant DB as Database
+    participant App as Application Code
+    Note over DB,App: Phase 1: Expand
+    DB->>DB: 1. Deploy migration (add new column/table, must be nullable)
+    App->>App: 2. Deploy app code (reads from old, writes to both old & new)
+    Note over DB,App: Phase 2: Transition
+    App->>DB: 3. Run background data backfill script (populate new column)
+    App->>App: 4. Deploy app code (reads from new, writes to both old & new)
+    Note over DB,App: Phase 3: Contract
+    App->>App: 5. Deploy app code (reads/writes only to new, decouples old)
+    DB->>DB: 6. Deploy migration (delete old column/table safely)
+```
+
+## 2. Safety Rules for Schema Operations
+
+*   **Column Addition:** New columns must always be **nullable** or have a default value. Do not add non-nullable columns without defaults in active databases.
+*   **Column Deletion:** Never delete columns that are still referenced by the active production code. Deprecate and decouple the column first, deploy, and then drop it in a separate release.
+*   **Column Renaming:** Do not rename columns. Instead, add a new column with the new name, dual-write to both, copy data, update read logic, and drop the old column.
+*   **Prevent Locking:** For databases like PostgreSQL/MySQL, avoid running migrations that lock large tables (e.g. adding index without `CONCURRENTLY` in Postgres, or changing column types on tables with millions of rows). Run them during off-peak hours or chunk updates in batches.
+
+## 3. Rollback Requirement
+Every migration script must be accompanied by a matching rollback script (`down` migration) that is tested and verified to work without data loss.

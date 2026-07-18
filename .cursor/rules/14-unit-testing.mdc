@@ -1,0 +1,40 @@
+---
+description: Unit testing guidelines, AAA structure, edge-case coverage, and isolating test cases.
+globs: "**/*.{test,spec}.{js,ts,jsx,tsx,py,go}"
+---
+# Skill: Unit Testing
+
+Write fast, reliable, and isolated unit tests to verify the correctness of individual functions, methods, or classes.
+
+## 1. Test Structure: AAA (Arrange, Act, Assert)
+
+Every unit test must follow the AAA pattern to remain readable and consistent:
+*   **Arrange:** Set up the system under test (SUT), instantiate dependencies, and prepare the mock data.
+*   **Act:** Execute the primary method or function being tested.
+*   **Assert:** Verify that the output, state change, or side effect matches the expectations.
+
+```javascript
+test('should apply 10% discount on cart total', () => {
+  // Arrange
+  const cart = new Cart();
+  cart.addItem({ price: 100, quantity: 1 });
+  const discountCode = 'TENPERCENT';
+
+  // Act
+  cart.applyDiscount(discountCode);
+
+  // Assert
+  expect(cart.total).toBe(90);
+});
+```
+
+## 2. Unit Testing Best Practices
+
+*   **100% Isolation:** Unit tests must **never** make network requests, call third-party services, or query a physical database. Mock all external dependencies.
+*   **Speed:** Unit tests should run in milliseconds. Avoid arbitrary timers (`setTimeout`, `sleep`). Use mock timers if checking delays.
+*   **Focus on Boundaries & Edge Cases:**
+    *   *Collections:* Empty array, single item, duplicate items, huge collections.
+    *   *Numbers:* Zero, negative, decimal numbers, overflow limits.
+    *   *Strings:* Empty string, special characters, whitespace only, long strings.
+    *   *Errors:* Verify that functions throw correct custom exceptions on invalid inputs.
+*   **Deterministic:** Tests must pass or fail consistently regardless of execution order, machine settings, or times. Never use raw timestamps (`Date.now()`); stub system time.

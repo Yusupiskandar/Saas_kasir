@@ -1,0 +1,28 @@
+---
+description: Estimating technical task complexity, scope, and defining success criteria.
+globs: ""
+---
+# Skill: Estimation
+
+Estimate complexity, identify milestones, and define clear success criteria to align expectations and build predictable roadmaps.
+
+## 1. Complexity Sizing (Fibonacci / Story Points)
+
+Estimate tasks based on complexity and uncertainty, not just hours:
+*   **1 Point (Trivial):** A text change, minor style tweak, or dependency bump. No risk, no complex logic.
+*   **2 Points (Easy):** Creating a simple component, writing a basic utility function, adding a new CRUD endpoint. Easily testable.
+*   **3 Points (Medium):** Building a multi-step form, implementing a state machine, migrating a single database table. Moderate business logic.
+*   **5 Points (Hard):** Integrating third-party payment gateways, building complex data visualizations, handling offline sync logic. High risk/complexity.
+*   **8+ Points (Too Large):** Must be decomposed. Represents a major feature or epic.
+
+## 2. Estimation Overhead Rules
+
+When estimating, always budget for:
+*   **Writing Tests:** Unit, integration, and E2E testing covers 30-40% of development effort.
+*   **Self-Review & Polish:** Code styling, accessibility audits, and verification.
+*   **Documentation:** Updating READMEs, writing inline code comments, and compiling API endpoints documentation.
+
+## 3. Milestones & Success Criteria
+
+*   Every milestone must be tied to a deployable, demo-able version of the product.
+*   Define a clear "Success Criteria" section for each task. E.g., *"User can checkout and download PDF receipt. System must send a confirmation email. Styping matches design specs exactly."*

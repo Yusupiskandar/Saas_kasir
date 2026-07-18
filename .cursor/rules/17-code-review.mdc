@@ -1,0 +1,28 @@
+---
+description: Code review guidelines, review checklists, security auditing, and readability standards.
+globs: ""
+---
+# Skill: Code Review
+
+Perform systematic code reviews on all modifications. Use the following checklist to evaluate changes before making commits or opening pull requests:
+
+## 1. The Code Review Checklist
+
+*   **Correctness & Behavior:**
+    *   Does this code meet the requirements in the specification?
+    *   Are edge cases (null inputs, empty values, errors) properly handled?
+    *   Is there any unused code, dead imports, or legacy debug logs (`console.log`, `print`)?
+*   **Security Audit:**
+    *   Are all input values validated?
+    *   Is data access restricted? (e.g. Can Tenant A access Tenant B's records?)
+    *   Are there any hardcoded secrets (API keys, passwords, private tokens)?
+*   **Performance check:**
+    *   Does this query introduce N+1 query patterns?
+    *   Is this loop highly complex ($O(n^2)$ or worse)? Can it be optimized using hash maps?
+    *   Are database updates indexed appropriately?
+*   **Readability & Conventions:**
+    *   Does the code match the project's styling and formatting rules (e.g., Prettier/ESLint configurations)?
+    *   Are the variable and function names self-documenting?
+*   **Test Coverage:**
+    *   Are there unit and integration tests covering the new paths and edge cases?
+    *   Are the tests passing? Do they avoid flaky selectors and hard timeouts?

@@ -1,0 +1,27 @@
+---
+description: Secure API design, input validation, authentication, authorization, and rate limiting.
+globs: "**/api/**"
+---
+# Skill: Secure API Design
+
+Design and build API endpoints that are highly secure, self-documenting, and performant.
+
+## 1. Input Validation & Sanitization
+
+*   **Fail Closed (Validation):** Validate all incoming parameters (headers, query params, body) against a strict schema (e.g., Zod, Joi, or language-native validators) before executing logic.
+*   **Sanitization:** Escape and sanitize inputs to prevent Injection attacks (SQLi, NoSQLi, command injection) and Cross-Site Scripting (XSS).
+*   **Type Casting:** Enforce strict type conversions immediately upon receiving the payload.
+
+## 2. Authentication & Authorization
+
+*   **Least Privilege Principle:** Default all endpoints to authenticated-only. Require explicit opt-out for public endpoints.
+*   **Tenant Isolation:** In multi-tenant systems, never trust user-provided identifiers without verifying ownership. For example, resolve tenant ID from the authenticated user session/JWT, not from a client-supplied payload:
+    *   *Bad:* `/api/orders?tenant_id=123`
+    *   *Good:* `/api/orders` (retrieve tenant ID from authorization token server-side).
+*   **Role-Based Access Control (RBAC):** Check permissions explicitly at the controller or middleware layer.
+
+## 3. Defense-in-Depth
+
+*   **Rate Limiting:** Enforce request throttling on all endpoints, especially authentication endpoints (login, password reset, sign up).
+*   **Secure Headers:** Ensure appropriate CORS configurations, disabling wildcards (`*`) in production. Enable HSTS, CSP, and X-Content-Type-Options.
+*   **API Response Safety:** Never leak internal system secrets, server paths, database exceptions, or system-level stack traces in client response errors. Use generic error codes for failures.

@@ -1,0 +1,30 @@
+---
+description: Database schema modeling, normalization, indexing, constraints, and migration strategies.
+globs: "**/{db,models,migrations,schema}/**"
+---
+# Skill: Database Design
+
+When designing database schemas, prioritize data integrity, query performance, and future-proof migration strategies.
+
+## 1. Schema Modeling & Integrity
+
+*   **Choose the Right Model:**
+    *   *Relational (SQL):* Use for transactional systems (like orders, invoices, stock counts) where ACID compliance and complex queries are required.
+    *   *Non-Relational (NoSQL):* Use for dynamic, high-throughput, unstructured data (like logs, user activities, or dynamic product attributes).
+*   **Enforce Integrity with Constraints:**
+    *   Use database constraints (`NOT NULL`, `FOREIGN KEY`, `UNIQUE`, `CHECK`) instead of relying solely on application-level validation.
+    *   Always use appropriate data types (e.g., `DECIMAL` or `NUMERIC` for currency, never `FLOAT` or `DOUBLE`).
+*   **Normalization vs Denormalization:** Normalise data to 3NF to avoid redundancy. Denormalise *only* when read performance is a critical bottleneck and you have a solid strategy to keep the denormalised data in sync.
+
+## 2. Query Optimization & Indexing
+
+*   **Query-Driven Indexing:** Create indexes based on your query patterns (e.g., column combinations in `WHERE`, `JOIN`, `ORDER BY`).
+*   **Avoid Over-Indexing:** Indexes speed up reads but slow down writes. Do not index columns with low cardinality (like boolean flags).
+*   **Use Composite Indexes:** When querying by multiple columns, order composite indexes from highest cardinality to lowest cardinality.
+
+## 3. Multi-Tenancy (For SaaS)
+
+For multi-tenant SaaS applications, define the isolation model clearly:
+- **Shared Database, Shared Schema (Tenant ID):** Add `tenant_id` to every table. Easiest to maintain and scale, but requires strict row-level filtering (e.g., PostgreSQL Row Level Security).
+- **Shared Database, Isolated Schemas:** Separate schema per tenant. Good balance of isolation and ease of maintenance.
+- **Isolated Databases:** Separate database per tenant. Highest security/isolation, but complex database management and higher costs.
